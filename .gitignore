@@ -1,0 +1,58 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtualenv
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data and model artefacts — NEVER commit these (also catches symlinks
+# pointing at private data: git tracks symlinks as path strings, not
+# contents, but excluding them here keeps them off `git status` entirely)
+data/
+data_preparation/*/all_data
+data_preparation/*/raw
+data_preparation/*/*.joblib
+trained_models/
+trained_models_*/
+logs/
+new_logs/
+not_synced/
+
+# Generated config sweeps (we ship only the templates under cfg/)
+cfg/cfg_inst*/
+cfg/cfg_curr/
+cfg/sweep_*/
+cfg/tune_*/
+cfg/final_*/
+
+# Ray / hyperparameter search artefacts
+**/ray_results/
+**/ray_files/
+**/wandb/
+
+# Personal / scratch
+combined_inst*/
+checkpoints-old/
+viz/
+
+# Dataset preprocessing is not part of this release. The training stages
+# read a documented joblib schema (see the README); produce it from the
+# raw downloads however you like.
+data_preparation/

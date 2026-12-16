@@ -1,0 +1,35 @@
+# Stage 3: student model self-training.
+#
+# Loss = CE(source) + λ_kl·KL(teacher‖student) + λ_sim·SimCLR(target)
+# Defaults below are the tuned Mobiact → HHAR cell from cfg/hyperparameters.yaml.
+# For any other pair, use scripts/04_train_student.sh, which substitutes the
+# correct (source, target) hyperparameters automatically.
+
+num_of_features: 3
+num_of_base_classes: 11                                             # number of source classes (== teacher's output dim)
+encoder_type: "CONVOLUTION"
+embedding_dim: 128
+
+# data
+base_data_filepath: "data_preparation/mobiact/all_data/as_source/mobiactv2_3_sr_50.joblib"
+target_data_filepath: "data_preparation/hhar/all_data/mobiact_scaler/hhar_watch_sr_50_fold_0.joblib"
+
+# checkpoint paths
+trained_teacher_models_path: "trained_models/sup/mobiact/teacher_model_best.pkl"
+model_save_path: "trained_models/self_training/source_mobiact_target_hhar/fold_0"
+
+# training
+num_of_epochs: 150
+batch_size: 256
+learning_rate: 1e-3
+weight_decay: 1e-4
+gpu_device: 0
+
+# loss weights
+kl_weight: 0.7                                                      # λ_kl, KL distillation weight
+sim_weight: 0.8                                                     # λ_sim, SimCLR contrastive weight on unlabelled target
+pseudolabel_selection_threshold: 0.3                                # filter threshold reused in Stage 3 for online filtering
+
+# misc
+backbone_random_init: False
+data_augmentation: True

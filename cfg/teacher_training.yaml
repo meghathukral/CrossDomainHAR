@@ -1,0 +1,20 @@
+# Stage 1: train the source teacher with supervised cross-entropy.
+#
+# Example below: Mobiact source (11 activities). Change `num_of_classes`
+# and `base_data_filepath` for a different source dataset.
+# All paths are resolved relative to the repo root; override via
+# CDH_DATA_ROOT / CDH_MODEL_ROOT env vars (see paths.py).
+
+num_of_features: 3
+num_of_classes: 11                                                  # 11 for Mobiact, 6 for HHAR / MotionSense, etc.
+encoder_type: "CONVOLUTION"                                         # CONVOLUTION | RECURRENT | CONVRECURRENT | CPCENC
+base_data_filepath: "data_preparation/mobiact/all_data/as_source/mobiactv2_3_sr_50.joblib"
+model_save_path: "trained_models/sup/mobiact"
+
+data_augmentation: True                                             # apply 8-way IMU augmentation library at the input level
+learning_rate: 1e-3
+weight_decay: 1e-5
+batch_size: 250
+gpu_device: 0
+num_of_epochs: 60
+embedding_dim: 128

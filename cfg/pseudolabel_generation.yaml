@@ -1,0 +1,17 @@
+# Stage 2: generate pseudo-labels for each target dataset using the
+# teacher trained in Stage 1.
+
+base: mobiact                                                       # source dataset name (matches the teacher you trained)
+target: hhar                                                        # which target to pseudo-label
+
+num_of_features: 3
+num_of_classes: 11                                                  # number of SOURCE classes (matches teacher's output dim)
+encoder_type: "CONVOLUTION"
+embedding_dim: 128
+fold: 0                                                             # the 5-fold target split index (0..4)
+
+trained_teacher_path: "trained_models/sup/mobiact/teacher_model_best.pkl"
+
+pseudolabel_threshold: 0.3                                          # min softmax prob for a target window to be kept
+gpu_device: 0
+batch_size: 256

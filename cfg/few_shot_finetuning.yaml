@@ -1,0 +1,34 @@
+# Stage 4: freeze the student encoder, fine-tune a fresh MLP classifier head
+# on `K ∈ shots` labelled windows per target activity. Mean test macro-F1
+# is reported across 5 folds × 5 seeds (CDH Section 5.1).
+
+shots:                                                              # number of labelled windows per target activity
+  - 2
+  - 5
+  - 10
+  - 50
+  - 100
+seeds:                                                              # 5 random seeds for sampling support windows
+  - 42
+  - 10
+  - 20
+  - 30
+  - 40
+
+num_of_features: 3
+num_of_classes: 6                                                   # number of TARGET classes (e.g. 6 for HHAR)
+encoder_type: "CONVOLUTION"
+embedding_dim: 128
+
+# checkpoint to evaluate
+embedding_load_path: "trained_models/self_training/source_mobiact_target_hhar/fold_0/student_model_best.pkl"
+target_data_filepath: "data_preparation/hhar/all_data/mobiact_scaler/hhar_watch_sr_50_fold_0.joblib"
+
+# fine-tune training
+learning_rate: 8e-4
+weight_decay: 1e-4
+num_of_epochs: 150
+gpu_device: 0
+
+random_initialize: False                                            # set to True for the "random init" ablation
+working_dir: "logs/fewshot/source_mobiact_target_hhar/fold_0"

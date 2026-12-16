@@ -1,0 +1,140 @@
+# Per-(source, target) hyperparameter table.
+#
+# These are the values chosen by the random-search procedure described in
+# Appendix A.3 of the paper (50 samples for the student stage, 15 samples
+# for few-shot fine-tuning, ranges in Table A.2). Reported figures in the
+# paper (Figure 2(a) and Appendix A.5-A.9) use exactly these values; the
+# scripts under scripts/ look this file up before invoking each stage.
+#
+# The student and few_shot tables below cover the full 7 x 6 grid of
+# (source, target) pairs and were read back off the original training runs.
+# Note that this code release publishes preprocessing for Mobiact and HHAR
+# only, so the mobiact <-> hhar cells are the ones runnable out of the box;
+# the rest are included as the paper's calibration record.
+#
+# Edit cautiously - these are NOT defaults to be tinkered with at run time;
+# they are the calibration baked into the paper's headline numbers.
+
+# ──────────────────────────────────────────────────────────────────────
+# Stage 1: supervised teacher  (per source)
+# ──────────────────────────────────────────────────────────────────────
+teacher:
+  mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  hhar:        {learning_rate: 5.0e-4, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  motionsense: {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  myogym:      {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  mhealth:     {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  pamap:       {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+  rwhar:       {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 250, num_of_epochs: 60}
+
+# ──────────────────────────────────────────────────────────────────────
+# Stage 3: student self-training  (per source x target)
+# All cells share lambda_kl = 0.7, lambda_sim = 0.8, pseudo_threshold = 0.3,
+# num_of_epochs = 150, data_augmentation = True.
+# ──────────────────────────────────────────────────────────────────────
+student:
+  mobiact:
+    hhar:        {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 256}
+    mhealth:     {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    motionsense: {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 128}
+    myogym:      {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+    pamap:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+    rwhar:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+  hhar:
+    mhealth:     {learning_rate: 1.0e-4, weight_decay: 0.0, batch_size: 128}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    motionsense: {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    myogym:      {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+    pamap:       {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    rwhar:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 256}
+  mhealth:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 1.0e-5, batch_size: 256}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 256}
+    motionsense: {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 128}
+    myogym:      {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 128}
+    pamap:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 128}
+    rwhar:       {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 1024}
+  motionsense:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    mhealth:     {learning_rate: 5.0e-4, weight_decay: 1.0e-5, batch_size: 256}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    myogym:      {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    pamap:       {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 128}
+    rwhar:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 256}
+  myogym:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+    mhealth:     {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 1024}
+    motionsense: {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 256}
+    pamap:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 1024}
+    rwhar:       {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 128}
+  pamap:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 256}
+    mhealth:     {learning_rate: 1.0e-4, weight_decay: 0.0, batch_size: 50}
+    mobiact:     {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    motionsense: {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    myogym:      {learning_rate: 1.0e-3, weight_decay: 1.0e-4, batch_size: 50}
+    rwhar:       {learning_rate: 1.0e-4, weight_decay: 0.0, batch_size: 50}
+  rwhar:
+    hhar:        {learning_rate: 1.0e-4, weight_decay: 0.0, batch_size: 50}
+    mhealth:     {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 1.0e-5, batch_size: 1024}
+    motionsense: {learning_rate: 5.0e-4, weight_decay: 1.0e-4, batch_size: 128}
+    myogym:      {learning_rate: 1.0e-4, weight_decay: 0.0, batch_size: 50}
+    pamap:       {learning_rate: 5.0e-4, weight_decay: 0.0, batch_size: 50}
+
+# ──────────────────────────────────────────────────────────────────────
+# Stage 4: few-shot fine-tuning  (per source x target)
+# All cells share num_of_epochs = 150. Batch size is set by the shot count
+# via a fixed lookup in cba/har/few_shot_finetuning/__main__.py.
+# ──────────────────────────────────────────────────────────────────────
+few_shot:
+  mobiact:
+    hhar:        {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+    mhealth:     {learning_rate: 1.0e-3, weight_decay: 0.0}
+    motionsense: {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    myogym:      {learning_rate: 5.0e-3, weight_decay: 1.0e-4}
+    pamap:       {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    rwhar:       {learning_rate: 1.0e-4, weight_decay: 1.0e-5}
+  hhar:
+    mhealth:     {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+    mobiact:     {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    motionsense: {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    myogym:      {learning_rate: 1.0e-3, weight_decay: 0.0}
+    pamap:       {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    rwhar:       {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+  mhealth:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 0.0}
+    mobiact:     {learning_rate: 1.0e-3, weight_decay: 0.0}
+    motionsense: {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    myogym:      {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    pamap:       {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    rwhar:       {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+  motionsense:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 1.0e-4}
+    mhealth:     {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    mobiact:     {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    myogym:      {learning_rate: 5.0e-3, weight_decay: 1.0e-6}
+    pamap:       {learning_rate: 1.0e-4, weight_decay: 1.0e-6}
+    rwhar:       {learning_rate: 1.0e-4, weight_decay: 1.0e-6}
+  myogym:
+    hhar:        {learning_rate: 5.0e-4, weight_decay: 0.0}
+    mhealth:     {learning_rate: 5.0e-3, weight_decay: 0.0}
+    mobiact:     {learning_rate: 5.0e-4, weight_decay: 0.0}
+    motionsense: {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    pamap:       {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    rwhar:       {learning_rate: 1.0e-4, weight_decay: 1.0e-5}
+  pamap:
+    hhar:        {learning_rate: 1.0e-2, weight_decay: 1.0e-4}
+    mhealth:     {learning_rate: 5.0e-3, weight_decay: 1.0e-4}
+    mobiact:     {learning_rate: 5.0e-3, weight_decay: 1.0e-4}
+    motionsense: {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+    myogym:      {learning_rate: 1.0e-3, weight_decay: 0.0}
+    rwhar:       {learning_rate: 8.0e-4, weight_decay: 1.0e-4}
+  rwhar:
+    hhar:        {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    mhealth:     {learning_rate: 1.0e-2, weight_decay: 1.0e-5}
+    mobiact:     {learning_rate: 5.0e-3, weight_decay: 1.0e-4}
+    motionsense: {learning_rate: 5.0e-3, weight_decay: 0.0}
+    myogym:      {learning_rate: 1.0e-3, weight_decay: 1.0e-6}
+    pamap:       {learning_rate: 5.0e-3, weight_decay: 1.0e-4}

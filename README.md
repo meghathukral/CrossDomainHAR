@@ -180,16 +180,15 @@ To switch pairs, edit the `base_data_filepath` / `target_data_filepath` and clas
 ## Citation
 
 ```bibtex
-@article{thukral2025cdh,
-  title={Cross-Domain {HAR}: Few-shot Transfer Learning for Human Activity Recognition},
-  author={Thukral, Megha and Haresamudram, Harish and Pl{\"o}tz, Thomas},
+@article{thukral2025cross,
+  title={Cross-domain har: Few-shot transfer learning for human activity recognition},
+  author={Thukral, Megha and Haresamudram, Harish and Ploetz, Thomas},
   journal={ACM Transactions on Intelligent Systems and Technology},
   volume={16},
   number={1},
   pages={1--35},
   year={2025},
-  publisher={Association for Computing Machinery},
-  doi={10.1145/3704921}
+  publisher={ACM, New York, NY}
 }
 ```
 
